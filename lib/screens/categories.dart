@@ -16,6 +16,7 @@ class CategoriesScreen extends StatelessWidget {
           crossAxisSpacing: 20,
           mainAxisSpacing: 20,
         ),
+        padding: const EdgeInsets.all(16),
         children: [
           for (final category in availableCategories)
             CategoryGridItem(category: category),

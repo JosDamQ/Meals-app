@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:meals/models/category.dart';
+import 'package:meals/screens/meals.dart';
 
 class CategoryGridItem extends StatelessWidget {
   const CategoryGridItem({super.key, required this.category});
@@ -11,6 +12,11 @@ class CategoryGridItem extends StatelessWidget {
     return InkWell(
       onTap: () {
         print('Category pressed: ${category.title}');
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (ctx) => MealsScreen(title: category.title, meals: []),
+          ),
+        );
       },
       splashColor: Theme.of(context).colorScheme.primary.withOpacity(0.5),
       borderRadius: BorderRadius.circular(15),
